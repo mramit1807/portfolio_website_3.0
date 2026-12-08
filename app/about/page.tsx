@@ -201,21 +201,29 @@ export default function AboutPage() {
             </div>
 
             <div>
-              <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-text">
-                <Award className="h-4 w-4 text-accent" aria-hidden="true" />
-                <h3>Certifications</h3>
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-sm font-semibold text-text">
+                  <Award className="h-4 w-4 text-accent" aria-hidden="true" />
+                  <h3>Certifications</h3>
+                </div>
+                <ButtonLink href="/certificate" variant="ghost" className="text-xs text-accent">
+                  View all {RESUME.certifications.length}
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </ButtonLink>
               </div>
               <div className="rounded-card border border-border bg-surface/85 p-5 shadow-float">
                 <ul className="divide-y divide-border/70">
                   {RESUME.certifications.map((cert) => (
                     <li
-                      key={cert.title}
+                      key={cert.id}
                       className="flex flex-col gap-0.5 py-2.5 first:pt-0 last:pb-0"
                     >
                       <span className="font-display text-sm font-semibold text-text">
                         {cert.title}
                       </span>
-                      <span className="text-xs text-muted">{cert.issuer}</span>
+                      <span className="text-xs text-muted">
+                        {cert.issuer} · {cert.issuedDate}
+                      </span>
                     </li>
                   ))}
                 </ul>

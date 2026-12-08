@@ -21,6 +21,9 @@ export function Footer() {
           <Link href="/about" className="hover:text-text">
             About
           </Link>
+          <Link href="/certificate" className="hover:text-text">
+            Certificates
+          </Link>
           <Link href="/#skills" className="hover:text-text">
             Skills
           </Link>

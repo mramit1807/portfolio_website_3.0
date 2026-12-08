@@ -41,6 +41,19 @@ export interface ExperienceItem {
   points: string[];
 }
 
+export interface CertificationItem {
+  id: string;
+  title: string;
+  issuer: string;
+  issuedDate: string;
+  credentialId?: string;
+  category: "Analytics & BI" | "AI & GenAI" | "Python & SQL";
+  skills: string[];
+  verifyUrl?: string;
+  image: string;
+  isBadge?: boolean;
+}
+
 export interface EducationItem {
   degree: string;
   institution: string;
@@ -420,20 +433,96 @@ export const RESUME = {
   ] satisfies EducationItem[],
   certifications: [
     {
-      title: "Google Analytics Certificate",
-      issuer: "Google",
+      id: "upgrad-pwc-ba",
+      title: "Professional Certificate Program in Business Analytics & Consulting",
+      issuer: "upGrad Campus in association with PwC Academy (PwC India)",
+      issuedDate: "29 Nov 2026",
+      category: "Analytics & BI",
+      skills: ["Business Analysis", "Issue Trees", "Hypothesis Testing", "Consulting"],
+      verifyUrl:
+        "https://upgradcampus.certificate.givemycertificate.com/c/41bc5a11-867c-4da2-8e39-71c30dfa75cd",
+      image: "/images/certificates/upgrad-pwc.png",
     },
     {
-      title: "Python for Data Analysis",
-      issuer: "IIT Roorkee",
+      id: "google-ai-coursera",
+      title: "Google AI Professional Certificate (7 Courses)",
+      issuer: "Google · Coursera",
+      issuedDate: "22 Feb 2026",
+      credentialId: "M74G2JNI4AAM",
+      category: "AI & GenAI",
+      skills: [
+        "AI Fundamentals",
+        "AI for Data Analysis",
+        "Prompt Engineering",
+        "App Building",
+      ],
+      verifyUrl:
+        "https://www.coursera.org/account/accomplishments/professional-cert/certificate/M74G2JNI4AAM",
+      image: "/images/certificates/google-ai-coursera.png",
     },
     {
-      title: "Data Analytics Bootcamp",
-      issuer: "Codebasics",
+      id: "ibm-cognitive-class",
+      title: "Data Analyst: Career Preparation",
+      issuer: "IBM Skills Network · Cognitive Class",
+      issuedDate: "06 Jul 2026",
+      credentialId: "3cfe7ebf-4931-4191-8c5a-fe90afe7ed07",
+      category: "Python & SQL",
+      skills: ["SQL & Relational DBs", "Tableau", "Python for Data Science", "Data Wrangling"],
+      verifyUrl:
+        "https://cognitiveclass.ai/certificates/3cfe7ebf-4931-4191-8c5a-fe90afe7ed07",
+      image: "/images/certificates/cognitive-class.png",
     },
     {
-      title: "Business Analytics & Consulting Certificate",
-      issuer: "upGrad Campus in association with PwC India",
+      id: "tata-forage-genai",
+      title: "GenAI Powered Data Analytics Job Simulation",
+      issuer: "Tata · Forage",
+      issuedDate: "22 Jun 2026",
+      credentialId: "TxhKxiDBznueaatxJ",
+      category: "AI & GenAI",
+      skills: [
+        "Risk Profiling EDA",
+        "Delinquency Prediction with AI",
+        "Data Storytelling",
+      ],
+      verifyUrl:
+        "https://www.theforage.com/completion-certificates/ifobHAoMjQs9s6bKS/gMTdCXwDdLYoXZ3wG_ifobHAoMjQs9s6bKS_69dbcf7899f39ae99c2f806c_1782122556332_completion_certificate.pdf",
+      image: "/images/certificates/tata-forage.png",
     },
-  ],
+    {
+      id: "cisco-credly-da",
+      title: "Data Analytics Essentials",
+      issuer: "Cisco · Credly",
+      issuedDate: "13 Aug 2026",
+      credentialId: "4b3dcd5f-35ab-4552-aa00-1de28e771dd0",
+      category: "Analytics & BI",
+      skills: ["Excel", "SQL", "Tableau", "Statistical Analysis"],
+      verifyUrl:
+        "https://www.credly.com/badges/4b3dcd5f-35ab-4552-aa00-1de28e771dd0/linked_in_profile",
+      image: "/images/certificates/cisco-data-analytics.png",
+      isBadge: true,
+    },
+    {
+      id: "google-analytics-skillshop",
+      title: "Google Analytics Certification (2026)",
+      issuer: "Google Skillshop · Accredible",
+      issuedDate: "12 Aug 2026 (Valid thru Aug 2027)",
+      credentialId: "191255971",
+      category: "Analytics & BI",
+      skills: ["Google Analytics", "Measurement", "Actionable Insights"],
+      verifyUrl:
+        "https://skillshop.credential.net/2822d7fd-dcb6-4bea-b3c7-9211612cef79#acc.LQOJjRMk",
+      image: "/images/certificates/google-analytics-skillshop.png",
+      isBadge: true,
+    },
+    {
+      id: "iit-roorkee-python",
+      title: "Python for Data Analytics (20-Hour Self-Paced Course)",
+      issuer: "Electronics & ICT Academy, IIT Roorkee",
+      issuedDate: "20 Jun 2026",
+      credentialId: "EICTIITR-SPC-PYDA-26-15",
+      category: "Python & SQL",
+      skills: ["Python", "Data Analytics", "Pandas & NumPy"],
+      image: "/images/certificates/iit-roorkee-python.jpg",
+    },
+  ] satisfies CertificationItem[],
 };

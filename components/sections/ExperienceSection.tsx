@@ -1,4 +1,5 @@
-import { Award, Briefcase, GraduationCap } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Award, Briefcase, GraduationCap } from "lucide-react";
 import { ParallaxCard } from "@/components/motion/ParallaxCard";
 import { Badge } from "@/components/ui/Badge";
 import { RESUME } from "@/data/resume";
@@ -100,22 +101,33 @@ export function ExperienceSection() {
             </div>
 
             <div>
-              <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-text">
-                <Award className="h-4 w-4 text-accent" aria-hidden="true" />
-                <h3>Certifications</h3>
+              <div className="mb-4 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-sm font-semibold text-text">
+                  <Award className="h-4 w-4 text-accent" aria-hidden="true" />
+                  <h3>Certifications</h3>
+                </div>
+                <Link
+                  href="/certificate"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-accent hover:underline"
+                >
+                  View all {RESUME.certifications.length}
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
               </div>
 
               <div className="rounded-card border border-border bg-surface/85 p-5 shadow-float">
                 <ul className="divide-y divide-border/70">
                   {RESUME.certifications.map((cert) => (
                     <li
-                      key={cert.title}
+                      key={cert.id}
                       className="flex flex-col gap-0.5 py-3 first:pt-0 last:pb-0"
                     >
                       <span className="font-display text-sm font-semibold text-text">
                         {cert.title}
                       </span>
-                      <span className="text-xs text-muted">{cert.issuer}</span>
+                      <span className="text-xs text-muted">
+                        {cert.issuer} · {cert.issuedDate}
+                      </span>
                     </li>
                   ))}
                 </ul>
