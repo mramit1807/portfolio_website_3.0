@@ -1,10 +1,13 @@
 import Link from "next/link";
-import { ArrowUpRight, BarChart3 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BarChart3 } from "lucide-react";
 import { ParallaxCard } from "@/components/motion/ParallaxCard";
 import { Badge } from "@/components/ui/Badge";
+import { ButtonLink } from "@/components/ui/Button";
 import { RESUME } from "@/data/resume";
 
 export function WorkSection() {
+  const featured = RESUME.projects.filter((p) => p.featured);
+
   return (
     <section
       id="work"
@@ -27,14 +30,15 @@ export function WorkSection() {
               </span>
             </h2>
           </div>
-          <p className="max-w-md text-sm text-muted">
-            Every case study is reachable within two clicks, structured around
-            Problem, Approach, Outcome, and What I Would Change.
-          </p>
+
+          <ButtonLink href="/work" variant="secondary">
+            View All {RESUME.projects.length} Projects
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </ButtonLink>
         </div>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
-          {RESUME.projects.map((project, index) => (
+          {featured.map((project, index) => (
             <ParallaxCard key={project.slug} tiltMax={5} className="h-full">
               <article className="group flex h-full flex-col justify-between rounded-card border border-border bg-surface/90 p-6 shadow-float transition duration-200 ease-settle hover:border-white/30 hover:shadow-float-hover">
                 <div>
@@ -56,7 +60,6 @@ export function WorkSection() {
                     {project.summary}
                   </p>
 
-                  {/* Quantified KPI Pills */}
                   <div className="mt-5 flex flex-wrap gap-2">
                     {project.metrics.map((metric) => (
                       <Badge key={metric} variant="accent">
@@ -65,7 +68,6 @@ export function WorkSection() {
                     ))}
                   </div>
 
-                  {/* Bullet highlights */}
                   <ul className="mt-5 space-y-2 border-t border-border/70 pt-4 text-xs leading-relaxed text-muted">
                     {project.highlights.map((item) => (
                       <li key={item} className="flex gap-2">

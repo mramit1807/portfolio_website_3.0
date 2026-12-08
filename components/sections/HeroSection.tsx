@@ -67,7 +67,7 @@ export function HeroSection() {
 
           {/* Reference-style centered CTAs */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-6">
-            <ButtonLink href="/#work" variant="primary">
+            <ButtonLink href="/work" variant="primary">
               Explore my work
               <ArrowDown className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>

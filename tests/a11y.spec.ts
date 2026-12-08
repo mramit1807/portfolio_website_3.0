@@ -33,5 +33,21 @@ test.describe("Portfolio accessibility & navigation", () => {
 
     expect(results.violations).toEqual([]);
   });
+
+  test("work archive page displays all 6 projects and passes axe checks", async ({
+    page,
+  }) => {
+    await page.goto("/work");
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator("article")).toHaveCount(6);
+
+    const results = await new AxeBuilder({
+      page: page as unknown as ConstructorParameters<typeof AxeBuilder>[0]["page"],
+    })
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+      .analyze();
+
+    expect(results.violations).toEqual([]);
+  });
 });
 

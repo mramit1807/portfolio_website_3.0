@@ -1,0 +1,29 @@
+---
+title: "Movie Financial & Rating EDA"
+subtitle: "Data Cleaning, Profit Rankings & Genre Correlations in Python"
+organization: "Python · upGrad (Unguided)"
+timeframe: "Exploratory Data Analysis"
+stack: ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn", "Jupyter Notebook"]
+metrics: ["5,043 Raw Records", "77% Rows Retained", "IMDb Top 250", "51 Notebook Cells"]
+summary: "Cleaned 5,043 movie records in Pandas, normalized budget and gross figures, and analysed profitability, IMDb Top 250 rankings, top directors, and genre combinations."
+---
+
+## Problem
+
+Raw entertainment datasets contain high-null metadata columns, duplicate rows, inconsistent currency scales, and low-vote outliers that distort profitability and rating rankings if analysed directly.
+
+## Approach
+
+1. **Multi-Stage Data Cleaning:** Audited null percentages across `5,043` raw movie records, dropped low-signal Facebook-like columns and rows exceeding 5% missingness or >5 NaNs, imputed missing `language` values as `'English'`, and retained **~77%** clean records.
+2. **Feature Engineering & Deduplication:** Converted `budget` and `gross` from raw dollars to `$M`, computed `profit = gross - budget`, and removed duplicate records before ranking the top 10 most profitable films.
+3. **Cohort & Segment Analysis:** Filtered `num_voted_users > 25,000` to construct `IMDb_Top_250`, evaluated director average scores (surfacing **Damien Chazelle**), split multi-tag `genres` to isolate **Family + Sci-Fi** as the top-grossing pair, and compared critic vs. audience reviews across lead actors (**Leonardo DiCaprio**, **Meryl Streep**, **Brad Pitt**).
+
+## Outcome
+
+- Produced a reproducible 51-cell Jupyter Notebook demonstrating disciplined EDA, null-handling checkpoints, and statistical segment comparisons.
+- Showed how vote-count thresholds (`25,000+`) and deduplication prevent skewed rankings in film analytics.
+
+## What I Would Change
+
+- Package the cleaning and ranking logic into modular Python functions with automated `pytest` assertions and interactive Plotly charts.
+

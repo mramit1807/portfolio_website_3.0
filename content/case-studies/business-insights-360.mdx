@@ -1,31 +1,28 @@
 ---
-title: "Business Insights 360 – Retail & E-commerce"
-subtitle: "Cross-Functional BI Command Center for Finance, Sales, Marketing & Supply Chain"
-organization: "Power BI · Codebasics"
-timeframe: "Enterprise BI Simulation"
-stack: ["Power BI", "DAX", "Row-Level Security", "Power Query", "Data Modelling"]
-metrics: ["4 Business Views", "Regional RLS", "Scheduled Refresh", "Automated Model Maintenance"]
-summary: "Developed an enterprise Power BI solution unifying Finance, Sales, Marketing, and Supply Chain operations with regional Row-Level Security and scheduled refresh governance."
+title: "Business Insights 360 – AtliQ Hardware"
+subtitle: "Cross-Functional BI Command Center for Finance, Sales, Marketing, Supply Chain & Executive Strategy"
+organization: "Power BI & SQL · Codebasics"
+timeframe: "FY 2020–2022 Enterprise BI"
+stack: ["Power BI", "DAX", "Row-Level Security", "SQL", "Data Modelling"]
+metrics: ["1.8M+ Records", "$3.74B Net Sales", "38.08% Gross Margin", "80.5% Forecast Accuracy"]
+summary: "Developed an enterprise Power BI solution unifying Finance, Sales, Marketing, Supply Chain, and Executive Strategy across 1.8M+ records with regional Row-Level Security."
 ---
 
 ## Problem
 
-In multi-region retail and e-commerce organizations, Finance, Sales, Marketing, and Supply Chain teams frequently operate off conflicting definitions of net sales, gross margin, and forecast accuracy. At the same time, regional managers must only access territory-specific performance data.
+In multi-region hardware electronics operations across APAC, EU, North America, and LATAM, Finance, Sales, Marketing, and Supply Chain teams operated off conflicting definitions of net sales, gross margin, and forecast accuracy while regional managers required strict data isolation.
 
 ## Approach
 
-1. **Unified Semantic Model:** Consolidated multi-department data into a governed Power BI data model so all four functional views share consistent time-intelligence and profitability formulas.
-2. **Departmental Views:** Crafted tailored executive pages covering **Finance** (P&L metrics and margin waterfalls), **Sales** (customer & product performance), **Marketing** (segment & campaign ROI), and **Supply Chain** (forecast accuracy & net error).
-3. **Governance & Security:** Configured **regional Row-Level Security (RLS)** roles and set up scheduled data refresh and ongoing model maintenance.
+1. **Unified Semantic & SQL Model:** Consolidated `1.8M+` transaction and forecast rows (`gdb041.sql`, `gdb056.sql`) into a governed Power BI star schema across FY 2020–2022.
+2. **Departmental Views:** Crafted tailored executive pages covering **Finance** (full P&L from `$4,285M` Gross Sales to `$3,740M` Net Sales and `$86.4M` Net Profit), **Sales** (top partners Amazon, AtliQ Exclusive, Flipkart, Best Buy), **Market**, **Supply Chain** (`80.5%` Forecast Accuracy, `19.5%` Absolute Error), and **Executive Strategy**.
+3. **Governance & Security:** Configured **regional Row-Level Security (RLS)** roles and scheduled data refresh.
 
 ## Outcome
 
-- Eliminated cross-team metric discrepancies by establishing a single source of truth across four core departments.
-- Enforced strict regional access boundaries via RLS without duplicating report files.
-- Automated recurring data refreshes so stakeholders always view up-to-date operational figures.
+- Surfaced **$3.74B Net Sales** (`+15.6%` YoY growth), **38.08% Gross Margin**, and **80.5% Forecast Accuracy** from a single governed semantic model.
+- Enforced regional access boundaries via RLS without duplicating report files.
 
 ## What I Would Change
 
-- Document metric lineage and DAX definitions directly inside a lightweight data dictionary page for non-technical stakeholders.
-- Introduce automated anomaly alerts when regional gross margin or forecast error breaches predefined thresholds.
-
+- Document metric lineage directly inside an embedded data dictionary view and trigger threshold alerts when regional gross margin or forecast accuracy dips below target.

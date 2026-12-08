@@ -1,0 +1,30 @@
+---
+title: "RSVP Movies: Reading the IMDB Data"
+subtitle: "Three Years of Global Releases (2017–2019) Analysed Across 6 Relational Tables"
+organization: "SQL · upGrad (Unguided)"
+timeframe: "Relational SQL Case Study"
+stack: ["SQL", "MySQL / SQLite", "CTEs", "Window Functions", "Joins & Views"]
+metrics: ["7,997 Movies", "6 Relational Tables", "25,735 People", "4,285 Drama Tags", "8.42 Top Cast Score"]
+summary: "Queried 7,997 films across 6 linked IMDB tables to guide RSVP Movies on genre selection, runtime benchmarks, casting shortlists, and production studio partners."
+---
+
+## Problem
+
+RSVP Movies needed data-backed guidance before greenlighting its next global and India-focused film release. Guessing based on headline box-office hits or prolific film counts risks confusing high volume with consistent audience quality—and overlooks missing worldwide gross reporting across smaller titles.
+
+## Approach
+
+1. **Multi-Table Relational Querying:** Joined six linked tables (`movie` 7,997 rows, `ratings` 7,997 rows, `genre` 14,662 rows, `names` 25,735 rows, `role_mapping` 15,615 rows, `director_mapping` 3,867 rows) using CTEs, subqueries, and window functions.
+2. **Bias & Data-Completeness Audit:** Identified that worldwide gross income was missing for 3,724 of 7,997 titles (disproportionately lower-vote films averaging ~1,450 votes vs. ~11,400 for recorded titles), preventing skewed revenue claims.
+3. **Market-Segmented Casting Shortlists:** Built separate weighted-average leaderboards for global reach (median rating ≥ 8), India releases (5+ films), and Hindi-language films (3+ films) rather than relying on single-film outliers.
+
+## Outcome
+
+- **Genre & Runtime:** Drama leads in both volume (`4,285` genre tags, `41%` single-tag dominance) and average rating (`6.21`), with an optimal target runtime of **105–110 minutes**.
+- **Directors & Cast:** Shortlisted **James Mangold** (`4` films ≥ 8.0) alongside **Mammootty** (`8` films ≥ 8.0) globally, **Vijay Sethupathi** (`8.42` weighted avg) for India, and **Taapsee Pannu** (`7.74`) for Hindi releases.
+- **Production Partners:** Separated reach leaders (**Marvel Studios**, **20th Century Fox**, **Warner Bros.**) from multilingual hit-rate leaders (**Star Cinema** with 7 hits ≥ 8.0).
+
+## What I Would Change
+
+- Materialize the recurring director/actor weighted-rating rankings as indexed SQL views and connect them to an automated Power BI exploration dashboard.
+
