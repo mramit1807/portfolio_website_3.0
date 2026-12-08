@@ -13,6 +13,9 @@
     "test:a11y": "playwright test"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
     "@react-three/drei": "9.120.4",
     "@react-three/fiber": "8.17.10",
     "gray-matter": "4.0.3",
@@ -40,4 +43,3 @@
     "typescript": "5.7.3"
   }
 }
-
