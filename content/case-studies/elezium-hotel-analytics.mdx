@@ -1,0 +1,31 @@
+---
+title: "Elezium Hotel Analytics"
+subtitle: "Hospitality Revenue, Occupancy & Cancellation Intelligence across 134K+ Bookings"
+organization: "Power BI · Kaggle (Unguided)"
+timeframe: "End-to-End BI Project"
+stack: ["Power BI", "DAX", "Power Query", "Star Schema Data Modelling"]
+metrics: ["134K+ Bookings", "25 Hotels · 4 Cities", "30+ DAX Measures", "₹1.71B Revenue", "57.9% Occupancy", "24.8% Cancellation"]
+summary: "Designed an unguided executive Power BI suite covering 134K+ bookings across 25 hotels, 4 cities, and 7 booking platforms with 40+ visuals and 6 dedicated tooltip pages."
+---
+
+## Problem
+
+Hospitality leadership teams often rely on fragmented spreadsheets that hide why revenue fluctuates between cities, properties, and booking channels. Without unified metrics for **ADR (Average Daily Rate)**, **RevPAR (Revenue Per Available Room)**, **Occupancy %**, and **Cancellation Rate**, pricing and channel allocation decisions stay reactive.
+
+## Approach
+
+1. **Star Schema Modelling:** Transformed raw booking logs (`134K+` rows) in Power Query into clean fact and dimension tables separating properties, cities, dates, room classes, and the `7` booking platforms.
+2. **30+ Custom DAX Measures:** Engineered core hospitality KPIs including Revenue, Realised Revenue, Occupancy %, ADR, RevPAR, Cancellation Rate, and week-over-week pacing comparisons.
+3. **Interactive Visual Hierarchy:** Built **40+ focused visuals** paired with **6 custom tooltip pages** so executives can hover on any property or city to inspect granular channel mix and weekday vs. weekend trends without cluttering the main canvas.
+
+## Outcome
+
+- Surfaced **₹1.71B in total revenue** across 25 hotels and 4 cities.
+- Pinpointed an overall **57.9% occupancy rate** alongside a **24.8% cancellation rate** across 7 booking platforms, enabling targeted overbooking buffers and channel-specific cancellation policies.
+- Delivered a two-click drilldown experience from portfolio summary down to individual property performance.
+
+## What I Would Change
+
+- Connect the model to an incremental refresh pipeline on **Microsoft Fabric** or a SQL warehouse to automate daily booking ingestion.
+- Add a predictive cancellation-risk flag trained in Python (`Pandas` + `scikit-learn`) so front-desk teams can intervene on high-risk reservations ahead of check-in.
+

@@ -1,0 +1,94 @@
+@import "../styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-ibm-plex), system-ui, -apple-system, sans-serif;
+    font-size: var(--step-0);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-space-grotesk), system-ui, sans-serif;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+  }
+
+  /* Accessible high-contrast focus ring per WCAG 2.2 AA */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background-color: rgba(224, 122, 71, 0.32);
+    color: var(--text);
+  }
+}
+
+/* Layer 1: Ambient Drift (GPU-composited transform only) */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(0.4deg);
+  }
+}
+
+.float {
+  animation: drift var(--drift-duration) ease-in-out infinite;
+  will-change: transform;
+}
+
+.float-delayed {
+  animation: drift 7.5s ease-in-out 1.2s infinite;
+  will-change: transform;
+}
+
+/* Subtle warm-amber radial backdrop matching reference dark obsidian look */
+.editorial-glow {
+  background:
+    radial-gradient(50% 42% at 50% 34%, rgba(224, 122, 71, 0.08), transparent 72%),
+    radial-gradient(40% 35% at 80% 15%, rgba(242, 239, 233, 0.04), transparent 70%);
+}
+
+/* Hairline architectural grid */
+.subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(242, 239, 233, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 239, 233, 0.03) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .float,
+  .float-delayed {
+    animation: none !important;
+    will-change: auto;
+  }
+}
