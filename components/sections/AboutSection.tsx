@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { ParallaxCard } from "@/components/motion/ParallaxCard";
 import { RESUME } from "@/data/resume";
 
@@ -14,7 +16,7 @@ export function AboutSection() {
           {/* Editorial Narrative Column ("More than one lens") */}
           <div className="lg:col-span-5">
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
-              03 / About · More than one lens
+              03 / About · Get to Know Me
             </p>
             <h2
               id="about-heading"
@@ -27,11 +29,22 @@ export function AboutSection() {
             </h2>
 
             <p className="mt-5 text-base leading-relaxed text-muted">
-              {RESUME.summary}
+              {RESUME.aboutStory[0]}
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-muted">
+              {RESUME.aboutStory[1]}
             </p>
 
+            <Link
+              href="/about"
+              className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
+            >
+              Read full About Me page
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+
             {/* Monochrome portrait card matching the dark obsidian aesthetic */}
-            <div className="mt-8 flex items-center gap-4 rounded-2xl border border-border bg-surface/90 p-4">
+            <div className="mt-7 flex items-center gap-4 rounded-2xl border border-border bg-surface/90 p-4">
               <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-white/20 bg-surface-elevated">
                 <Image
                   src="/images/amit-dwivedi.jpg"

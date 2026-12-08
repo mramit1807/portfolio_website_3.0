@@ -76,6 +76,11 @@ export const RESUME = {
   },
   summary:
     "Data Analyst with hands-on experience turning raw data into business insights using Power BI, SQL, Python and Advanced Excel. Built end-to-end dashboards across finance, sales, marketing, supply chain and hospitality—including a hotel analytics dashboard on 134K+ bookings with 30+ DAX measures—and completed the IBM SkillsBuild Data Analytics with AI internship in predictive modelling.",
+  aboutStory: [
+    "Aspiring Data Analyst and Business Analyst with 2+ years of hands-on experience in accounting & financial reporting, I bridge the gap between financial precision and data-driven strategy.",
+    "I built my data foundation through a Professional Certificate in Business Analytics & Consulting (upGrad, in partnership with PwC India), along with a hands-on virtual Data Analyst internship with AtliQ Technologies, where I worked through real business case studies across telecom, supply chain, retail, and finance.",
+    "Along the way, I've come to genuinely enjoy turning messy, raw data into dashboards and insights people can actually act on — and I'm always looking for smarter, faster ways to get there.",
+  ],
   lenses: [
     {
       title: "BI & Visual Storytelling",

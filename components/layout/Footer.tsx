@@ -18,7 +18,7 @@ export function Footer() {
           <Link href="/work" className="hover:text-text">
             Work
           </Link>
-          <Link href="/#about" className="hover:text-text">
+          <Link href="/about" className="hover:text-text">
             About
           </Link>
           <Link href="/#skills" className="hover:text-text">

@@ -49,5 +49,19 @@ test.describe("Portfolio accessibility & navigation", () => {
 
     expect(results.violations).toEqual([]);
   });
+
+  test("about page renders bio and passes axe checks", async ({ page }) => {
+    await page.goto("/about");
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.getByText(/Get to Know Me/i)).toBeVisible();
+
+    const results = await new AxeBuilder({
+      page: page as unknown as ConstructorParameters<typeof AxeBuilder>[0]["page"],
+    })
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+      .analyze();
+
+    expect(results.violations).toEqual([]);
+  });
 });
 

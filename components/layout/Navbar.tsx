@@ -7,7 +7,7 @@ import { RESUME } from "@/data/resume";
 
 const NAV_ITEMS = [
   { label: "Work", href: "/work" },
-  { label: "About", href: "/#about" },
+  { label: "About", href: "/about" },
   { label: "Skills", href: "/#skills" },
   { label: "Experience", href: "/#experience" },
 ];
