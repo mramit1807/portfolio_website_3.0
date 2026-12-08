@@ -32,13 +32,13 @@ export function AboutSection() {
 
             {/* Monochrome portrait card matching the dark obsidian aesthetic */}
             <div className="mt-8 flex items-center gap-4 rounded-2xl border border-border bg-surface/90 p-4">
-              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-white/20 bg-bg">
+              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-white/20 bg-surface-elevated">
                 <Image
-                  src={RESUME.portraitSrc}
+                  src="/images/amit-dwivedi.jpg"
                   alt={RESUME.portraitAlt}
                   fill
                   sizes="56px"
-                  className="object-cover object-top grayscale contrast-125 brightness-95"
+                  className="scale-110 object-cover object-[50%_20%] grayscale contrast-125"
                 />
               </div>
               <div>
